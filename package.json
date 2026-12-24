@@ -1,0 +1,40 @@
+{
+  "name": "passloop-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the PassLoop API (passloop.dev) — wallet passes, validation, redemption, loyalty, gift cards and checkout integration helpers.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/fix-dist-imports.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "passloop",
+    "wallet",
+    "apple-wallet",
+    "google-wallet",
+    "loyalty",
+    "gift-card",
+    "coupon",
+    "passes"
+  ]
+}
