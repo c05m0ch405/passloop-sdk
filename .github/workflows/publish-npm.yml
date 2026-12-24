@@ -1,0 +1,64 @@
+# Publishes passloop-sdk to the npm registry.
+#
+# Setup (one time):
+#   1. Create an npm account and log in: https://www.npmjs.com/signup
+#   2. Generate an "Automation" access token (required if 2FA is enabled):
+#      npmjs.com → Account → Access Tokens → Generate New Token → Automation
+#   3. Add GitHub repo secret NPM_TOKEN with that token value.
+#
+# Release flow:
+#   1. Bump "version" in package.json and package-lock.json (npm version patch|minor|major).
+#   2. Push the commit and the version tag: git push && git push --tags
+#   3. Open GitHub → Releases → Draft a new release, choose the tag (e.g. v0.1.0), publish.
+#
+# Manual publish (emergency): Actions → Publish to npm → Run workflow.
+
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify release tag matches package.json
+        if: github.event_name == 'release'
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG="${{ github.event.release.tag_name }}"
+          TAG="${TAG#v}"
+          if [ "$PKG_VERSION" != "$TAG" ]; then
+            echo "::error::package.json version ($PKG_VERSION) does not match release tag (${{ github.event.release.tag_name }})"
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

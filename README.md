@@ -1,6 +1,6 @@
 # passloop-sdk
 
-Standalone npm package (lives next to site repos under `~/Projects/passloop-sdk`).
+Standalone npm package: [github.com/c05m0ch405/passloop-sdk](https://github.com/c05m0ch405/passloop-sdk) (local clone often lives at `~/Projects/passloop-sdk` next to site repos).
 
 TypeScript SDK for the [PassLoop](https://passloop.dev) API — create, validate and redeem Apple/Google Wallet passes (coupons, gift cards, loyalty & stamp cards) from your own backend, with checkout-integration helpers included.
 
@@ -26,6 +26,14 @@ npm install passloop-sdk
 ```
 
 Then `npm install` in the app. The package runs `prepare` → `build` so `dist/` stays up to date.
+
+**From GitHub** (CI / no sibling folder):
+
+```json
+"dependencies": {
+  "passloop-sdk": "github:c05m0ch405/passloop-sdk#main"
+}
+```
 
 ## Quick start
 
@@ -129,3 +137,13 @@ missing credentials) and `PassLoopNetworkError` (DNS/timeout) — all exported.
 ```bash
 npm run build   # tsc → dist/ (ESM + .d.ts)
 ```
+
+## Releasing to npm (maintainers)
+
+CI builds on every PR and push to `main`. Publishing is automated when you [publish a GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release) whose tag matches `version` in `package.json` (e.g. tag `v0.1.0` for `"version": "0.1.0"`).
+
+1. `npm version patch` (or `minor` / `major`) — updates `package.json`, `package-lock.json`, and creates a git tag.
+2. `git push && git push --tags`
+3. Create the release on GitHub for that tag.
+
+Add an [npm Automation token](https://docs.npmjs.com/creating-and-viewing-access-tokens) as the repository secret `NPM_TOKEN`.
