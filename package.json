@@ -1,6 +1,6 @@
 {
   "name": "passloop-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript SDK for the PassLoop API (passloop.dev) — wallet passes, validation, redemption, loyalty, gift cards and checkout integration helpers.",
   "license": "MIT",
   "repository": {
